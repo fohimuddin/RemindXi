@@ -100,8 +100,8 @@ Use double backslashes in JSON paths. This file is git-ignored; never commit it.
 2. **Settings (gear) → General → Accounts → Connect JioFiber/AirFiber** → **Register this device permanently** → enter the SMS OTP. The account indicator should turn **green** (SIP domain `ims.jio.com`).
 3. **Settings → Audio**: set **Microphone** to `CABLE Output (VB-Audio Virtual Cable)`.
 4. **Settings → Commands / Hooks** (use your own `python_exe` and install folder):
-   - **On Call Connected:** `"C:\Python314\python.exe" C:\RemindXi\play_and_hangup.py`
-   - **On Call Disconnected:** `"C:\Python314\python.exe" C:\RemindXi\handle_call_end.py`
+   - **On Call Started:** `"C:\Python314\python.exe" C:\RemindXi\play_and_hangup.py`
+   - **On Call Ended:** `"C:\Python314\python.exe" C:\RemindXi\handle_call_end.py`
 5. **Settings → Calls / General**: set **Auto Hangup / Ring Timeout** to `35`–`40` seconds and enable **Minimize to tray / Start minimized**.
 
 ## 8. Start RemindXi
