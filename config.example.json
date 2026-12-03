@@ -1,0 +1,10 @@
+{
+  "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+  "allowed_user_id": 123456789,
+  "sip_domain": "ims.jio.com",
+  "jio_router_ip": "192.168.29.1",
+  "base_dir": "C:\\RemindXi",
+  "rustone_exe": "C:\\Users\\YourName\\AppData\\Local\\RusTone\\rustone.exe",
+  "python_exe": "C:\\Python314\\python.exe",
+  "cable_input_device_id": 6
+}

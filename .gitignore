@@ -1,0 +1,20 @@
+# Secrets & local config
+config.json
+
+# Runtime state / user data
+active_call.json
+quick_contacts.json
+remindxi_log.csv
+recordings/*
+!recordings/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+Thumbs.db
+.vscode/
+.idea/
