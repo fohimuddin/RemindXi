@@ -1,20 +1,18 @@
-# Secrets & local config
+# User credentials & runtime state (NEVER commit to GitHub)
 config.json
-
-# Runtime state / user data
-active_call.json
 quick_contacts.json
 remindxi_log.csv
-recordings/*
-!recordings/.gitkeep
+active_call.json
+startup_debug.log
+telegram_error.log
 
-# Python
+# Voice recordings
+recordings/*.wav
+recordings/*.ogg
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .venv/
 venv/
-
-# OS / editor
-Thumbs.db
-.vscode/
-.idea/
