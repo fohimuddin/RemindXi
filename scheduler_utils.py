@@ -10,9 +10,11 @@ import os
 import re
 import socket
 import subprocess
-import urllib.parse
-import urllib.request
 from datetime import datetime, timedelta
+import requests
+import urllib3
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
@@ -26,7 +28,7 @@ CONTACTS_PATH = os.path.join(BASE_DIR, "quick_contacts.json")
 def load_config():
     if not os.path.exists(CONFIG_PATH):
         raise FileNotFoundError(
-            f"Missing {CONFIG_PATH}. Copy config.example.json to config.json and fill in your settings."
+            f"Missing {CONFIG_PATH}. Copy config.example.json to config.json and fill in your values."
         )
     with open(CONFIG_PATH, mode="r", encoding="utf-8") as f:
         return json.load(f)
@@ -261,12 +263,17 @@ def delete_windows_task(task_id):
 
 def send_telegram_alert(text):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    data = urllib.parse.urlencode({
-        "chat_id": ALLOWED_USER_ID,
-        "text": text,
-        "parse_mode": "Markdown",
-    }).encode("utf-8")
-    try:
-        urllib.request.urlopen(url, data=data, timeout=10)
-    except Exception:
-        pass
+    err_log = os.path.join(BASE_DIR, "telegram_error.log")
+    for verify_ssl in (True, False):
+        for mode in ("Markdown", None):
+            payload = {"chat_id": ALLOWED_USER_ID, "text": text}
+            if mode:
+                payload["parse_mode"] = mode
+            try:
+                resp = requests.post(url, data=payload, timeout=10, verify=verify_ssl)
+                if resp.ok:
+                    return True
+            except Exception as e:
+                with open(err_log, "a", encoding="utf-8") as ef:
+                    ef.write(f"[{format_ts(datetime.now())}] verify={verify_ssl} mode={mode} error={e}\n")
+    return False
