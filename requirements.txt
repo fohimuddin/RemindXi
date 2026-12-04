@@ -1,3 +1,4 @@
-pyTelegramBotAPI
-sounddevice
-soundfile
+pyTelegramBotAPI>=4.14.0
+sounddevice>=0.4.6
+soundfile>=0.12.1
+requests>=2.31.0
